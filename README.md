@@ -4,11 +4,9 @@ https://github.com/user-attachments/assets/0d1be40c-7a08-4441-87bb-088b6ca029f5
 
 
 
-https://github.com/user-attachments/assets/90dd944a-9122-49eb-b99e-3e0a3aadd694
 
 
 
-https://github.com/user-attachments/assets/a695026d-3ed5-4e0e-b784-2c95f39fb29f
 
 # Sistem Deteksi Api Berbasis Arduino
 
