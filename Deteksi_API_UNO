@@ -1,0 +1,45 @@
+// Sistem Deteksi Api Berbasis Arduino
+// Sensor IR / Flame Sensor + Modul Traffic Light
+
+// Penamaan Pin Digital Arduino
+const int pinSensor    = 2; // OUT Sensor IR / Flame Sensor
+const int pinLedMerah  = 3; // R Modul Traffic Light
+const int pinLedKuning = 4; // Y Modul Traffic Light
+const int pinLedHijau  = 5; // G Modul Traffic Light
+
+void setup() {
+  pinMode(pinSensor, INPUT);
+  pinMode(pinLedMerah, OUTPUT);
+  pinMode(pinLedKuning, OUTPUT);
+  pinMode(pinLedHijau, OUTPUT);
+
+  // Kondisi Awal Standby: Aman (Hanya LED Hijau Menyala)
+  digitalWrite(pinLedMerah, LOW);
+  digitalWrite(pinLedKuning, LOW);
+  digitalWrite(pinLedHijau, HIGH);
+}
+
+void loop() {
+  // Sensor membaca LOW saat ada api / halangan terdeteksi
+  int statusSensor = digitalRead(pinSensor);
+
+  if (statusSensor == LOW) {
+    // 1. Ada Api: Transisi ke Kuning sebentar (Peringatan)
+    digitalWrite(pinLedHijau, LOW);
+    digitalWrite(pinLedKuning, HIGH);
+    digitalWrite(pinLedMerah, LOW);
+    delay(500); // Tahan LED Kuning 0.5 detik
+
+    // 2. Transisi ke Merah (Bahaya / Ada Api)
+    digitalWrite(pinLedKuning, LOW);
+    digitalWrite(pinLedMerah, HIGH);
+    delay(2000); // Tahan LED Merah selama 2 detik
+  } else {
+    // Tidak Ada Api: Kembali ke Hijau (Aman)
+    digitalWrite(pinLedMerah, LOW);
+    digitalWrite(pinLedKuning, LOW);
+    digitalWrite(pinLedHijau, HIGH);
+  }
+
+  delay(100); // Penstabil pembacaan sensor
+}
